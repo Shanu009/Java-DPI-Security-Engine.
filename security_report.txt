@@ -1,0 +1,30 @@
+--- Security Scan: 2026-02-22T04:32:37.038463 ---
+🚨 ALERT: SQL Injection detected! -> Source: IP: 10.0.0.5 | DATA: admin' OR '1'='1
+🚨 ALERT: XSS Attack detected! -> Source: IP: 192.168.1.1 | DATA: <script>alert('HACKED')</script>
+🚩 WARNING: Sensitive file transfer! -> Source: IP: 172.16.0.1 | DATA: CONFIDENTIAL_DOC_v1.pdf
+--- End of Report ---
+
+
+--- 🛡️ DPI SECURITY AUDIT: 2026-02-22T04:39:21.568834 ---
+[IP: 10.0.0.12] MATCH: ' OR '1'='1 -> SQL Injection [CRITICAL]
+
+--- SUMMARY ---
+IP IP: 10.0.0.12 flagged 1 suspicious events.
+
+--- 🛡️ DPI SECURITY AUDIT: 2026-02-22T04:47:14.696701 ---
+[IP: 10.0.0.12] MATCH: ' OR '1'='1 -> SQL Injection [CRITICAL]
+
+--- SUMMARY ---
+IP IP: 10.0.0.12 flagged 1 suspicious events.
+
+--- 🛡️ DPI SECURITY AUDIT: 2026-02-22T04:49:54.524712 ---
+[IP: 10.0.0.12] MATCH: ' OR '1'='1 -> SQL Injection Attempt [SEVERITY: CRITICAL]
+[IP: 192.168.1.45] MATCH: <script> -> Cross-Site Scripting (XSS) [SEVERITY: HIGH]
+[IP: 172.16.0.5] MATCH: CONFIDENTIAL -> Data Leakage (DLP) [SEVERITY: MEDIUM]
+[IP: 192.168.1.99] MATCH: eval( -> Remote Code Execution [SEVERITY: CRITICAL]
+
+--- SUMMARY ---
+IP IP: 172.16.0.5 flagged 1 suspicious events.
+IP IP: 10.0.0.12 flagged 1 suspicious events.
+IP IP: 192.168.1.45 flagged 1 suspicious events.
+IP IP: 192.168.1.99 flagged 1 suspicious events.
